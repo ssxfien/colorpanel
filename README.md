@@ -1,55 +1,104 @@
 🎨 Color Panel
 
-A tiny, self-installing screen color grader for Hyprland and X11.
+A self-installing screen color grading toolbox for Hyprland and X11.
 
-Double-click the file. That’s it. It opens a beautiful interface, installs itself into your app library, and automatically restores your color settings every time you log in.
-✨ What it does
+star this repo please :P
 
-Take total control of your display without messing with complex config files. Color Panel sits right on top of your compositor (using screen shaders on Hyprland, or GPU gamma on X11) to give you instant, live color grading:
+Linux • Hyprland • X11
 
-    8 Quick Presets: Instantly switch between Vibrant, Warm, Cool, Night, High contrast, Brighter shadows, and Grayscale.
+support • features • installation • known issues • credits
+Support
+Display Server	Support Status
+Hyprland 0.57+	Supported (Uses Lua IPC)
+Hyprland (Older)	Supported (Uses keyword IPC)
+X11	Supported (Brightness & Gamma via xrandr)
+Wayland (Other)	Not Supported
+macOS / Windows	Not Supported
 
-    Live Sliders: Fine-tune brightness, contrast, saturation, gamma, temperature, and individual red/green/blue gains with a 100ms debounce (see the changes as you drag).
+Important Notes:
 
-    Invert Colors: A one-click toggle for instant dark-mode-style inversion.
+    Zero-Hassle Setup: This app is designed to be installed via double-click. You do not need to touch your configuration files manually.
 
-🚀 Zero-Hassle Install
+    X11 Limitations: X11 only supports brightness and gamma/RGB manipulation. Advanced compositor shaders are exclusive to Hyprland.
 
-    Download colorpanel.py.
+    Safety First: The installer automatically creates a .bak-colorpanel backup before modifying your Hyprland config.
 
-    Double-click it.
+Installation
 
-The first time it runs, it handles everything for you:
+Download both files from this repository and place them in the same folder:
 
-    Installs itself to ~/.local/share/colorpanel and creates a desktop launcher.
+    colorpanel.py (The core application)
 
-    Hooks into your startup so your colors survive reboots.
+    install-colorpanel.desktop (The installer shortcut)
 
-    Safety first: Makes a .bak-colorpanel backup before ever touching your Hyprland config.
+To Install:
 
-🧠 Built for Power Users
+    Right-click install-colorpanel.desktop and select "Allow executing" or "Trust and launch" (your file manager may ask you to mark it as secure/trusted).
 
-    Hyprland 0.57+ & older: Automatically detects and uses the new Lua IPC (hyprctl eval) or falls back to the older keyword IPC.
+    Double-click install-colorpanel.desktop.
 
-    X11 Support: Uses xrandr to apply brightness and gamma per output.
+The app will open, install itself to your app library, and configure your system to automatically restore your colors at every login.
+Features
 
-    Silent Shader Fixes: Hyprland sometimes ignores a shader if it has the same file path. Color Panel smartly alternates between two files to ensure your changes always register.
+Implemented
 
-    Logging: If anything fails, it drops a log in ~/.cache/colorpanel.log and pings you with a desktop notification.
+    Live GUI with 100ms debounce (see changes as you drag)
 
-🛠️ Terminal Commands
+    8 Quick Presets (Vibrant, Warm, Cool, Night, High contrast, Brighter shadows, Grayscale)
 
-While it’s designed for double-clicking, you can always run it via CLI:
-bash
+    Sliders for Brightness, Contrast, Saturation, Gamma, and Temperature
 
-./colorpanel.py            # Launch the GUI
-./colorpanel.py --apply    # Force re-apply saved colors now
-./colorpanel.py --reset    # Remove all color grading
-./colorpanel.py --test     # Check dependencies and backend status
-./colorpanel.py --remove   # Uninstall everything and reset colors
+    Individual Red, Green, and Blue gain adjustments
 
-📋 Requirements
+    Invert Colors toggle
 
-    Hyprland: hyprctl (bundled), Python 3, GTK4 (python-gobject, gtk4)
+    Auto-restore colors at login (Hyprland shader or XDG autostart)
 
-    X11: xrandr, Python 3, GTK4
+    Smart shader swapping (prevents Hyprland from ignoring identical file paths)
+
+    Self-cleaning uninstaller (--remove)
+
+Coming Soon
+
+    Multi-monitor per-display color profiles
+
+    Custom shader importing
+
+Known Issues
+
+    X11 lacks full saturation/contrast support (limitation of xrandr gamma).
+
+    GTK4 must be installed; the GUI will not launch without it.
+
+    If the GUI doesn't open, check your system logs or run python3 colorpanel.py --test.
+
+Fixes
+
+GUI won't launch?
+
+    Ensure you have Python 3 and GTK4 installed (e.g., sudo pacman -S python-gobject gtk4).
+
+    Open Terminal.
+
+    Run the test command:
+    python3 colorpanel.py --test
+
+    Check the output for missing dependencies.
+
+Tips
+
+    If your screen colors suddenly stop applying on Hyprland, try running python3 colorpanel.py --apply to force a refresh.
+
+    You can always remove the app and reset your colors by running python3 ~/.local/share/colorpanel/colorpanel.py --remove in your terminal.
+
+    If you have an older Hyprland version that doesn't support the new Lua IPC, the app will automatically fall back to the legacy keyword method.
+
+Credits
+
+    The Hyprland team for the compositor and IPC.
+
+    The X11/xrandr developers.
+
+    Everyone who contributed and tested on different hardware!
+
+🎨 A beautiful color experience ❤️
